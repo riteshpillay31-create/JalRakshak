@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JalRakshak - AI Water Risk Detector</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="logo">&#128167; JalRakshak</div><div class="tag">AI-powered water safety &middot; SDG 6: Clean Water and Sanitation</div></header>
+<nav>
+ <button class="tab active" data-t="predict">Water Risk Check</button>
+ <button class="tab" data-t="report">Report Unsafe Water</button>
+ <button class="tab" data-t="dash">Community Dashboard</button>
+ <button class="tab" data-t="chat">Ask AI Assistant</button>
+</nav>
+<main>
+<section id="predict" class="panel active">
+ <h2>Enter your water test values</h2>
+ <div class="grid">
+  <label>pH<input id="ph" type="number" step="0.1" value="7.2"></label>
+  <label>Turbidity (NTU)<input id="turbidity" type="number" step="0.1" value="0.8"></label>
+  <label>TDS (mg/L)<input id="tds" type="number" value="320"></label>
+  <label>Hardness (mg/L)<input id="hardness" type="number" value="150"></label>
+  <label>Nitrate (mg/L)<input id="nitrate" type="number" value="12"></label>
+  <label>Residual chlorine (mg/L)<input id="chlorine" type="number" step="0.1" value="0.4"></label>
+  <label>Bacteria (coliform)<select id="coliform"><option value="0">Not detected</option><option value="1">Detected</option></select></label>
+ </div>
+ <div class="row"><button class="primary" onclick="predict()">Analyse Water</button>
+ <button class="ghost" onclick="preset('good')">Sample: Clean tap</button>
+ <button class="ghost" onclick="preset('mid')">Sample: Borewell</button>
+ <button class="ghost" onclick="preset('bad')">Sample: Contaminated well</button></div>
+ <div id="result" class="result hidden"></div>
+</section>
+<section id="report" class="panel">
+ <h2>Report an unsafe water problem</h2>
+ <div class="grid">
+  <label>Area / Locality<input id="area" placeholder="e.g. Ward 12, Mumbai"></label>
+  <label>Problem type<select id="issue"><option>Dirty / muddy water</option><option>Bad smell or taste</option><option>Suspected sewage mixing</option><option>Illness after drinking</option><option>No clean water supply</option></select></label>
+  <label class="wide">Details<input id="note" placeholder="Describe what you noticed"></label>
+ </div>
+ <button class="primary" onclick="sendReport()">Submit Report</button><div id="rmsg" class="msg"></div>
+</section>
+<section id="dash" class="panel">
+ <h2>Community reports</h2><div id="stats" class="stats"></div>
+ <div id="bars"></div><table id="rtable"></table>
+</section>
+<section id="chat" class="panel">
+ <h2>Water Safety Assistant</h2>
+ <div id="log" class="log"><div class="bot">Hi! Ask me about pH, TDS, turbidity, bacteria, nitrate, boiling water or tank cleaning.</div></div>
+ <div class="row"><input id="q" placeholder="Type your question..." onkeydown="if(event.key==='Enter')ask()"><button class="primary" onclick="ask()">Send</button></div>
+</section>
+</main>
+<footer>JalRakshak &middot; Limits based on BIS IS 10500:2012 &amp; WHO guidelines &middot; Screening tool, not a lab test</footer>
+<script src="/static/app.js"></script>
+</body></html>
